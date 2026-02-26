@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C-Lab Pro </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+    <aside class="sidebar">
+        <h2>Danh sách bài tập</h2>
+        <div id="menu-container"></div>
+    </aside>
+
+    <main class="workspace">
+        <div class="question-box">
+            <h3 id="exe-title">Tên bài tập</h3>
+            <p id="exe-desc" style="white-space: pre-wrap;">Mô tả bài tập sẽ hiện ở đây...</p>
+        </div>
+
+    
+
+        <div class="editor-container">
+            <div class="editor-header" style="display: flex; justify-content: space-between; align-items: center;">
+            <span>Code Editor</span>
+            <select id="langSelect" onchange="changeLanguage()" style="padding: 2px 5px; border-radius: 3px; font-weight: bold;">
+                <option value="c">C (GCC)</option>
+                <option value="cpp">C++ (G++)</option>
+            </select>
+        </div>
+            <div id="editor" style="height: 350px; width: 100%; border-radius: 0 0 4px 4px;"></div>
+        </div>
+
+        <button id="runBtn" onclick="runTests()">▶ Chạy Test (Run Tests)</button>
+
+        <div id="errorLog" class="error-log"></div>
+
+        <table id="resultTable">
+            <thead>
+                <tr>
+                    <th width="20%">Input (Test Case)</th>
+                    <th width="35%">Expected Output</th>
+                    <th width="35%">Your Output</th>
+                    <th width="10%">Status</th>
+                </tr>
+            </thead>
+            <tbody id="testBody"></tbody>
+        </table>
+
+        <div id="finalBanner" class="result-banner"></div>
+    </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.41.0/min/vs/loader.min.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
