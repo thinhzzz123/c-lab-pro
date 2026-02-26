@@ -108,9 +108,8 @@ async function runTests() {
     for (let i = 0; i < exe.tests.length; i++) {
         gotCells[i].innerText = "Đang chạy...";
         try {
-            const response = await fetch("http://localhost:3000/compile", {
+            const response = await fetch("https://c-lab-pro.onrender.com/compile", {
                 method: "POST", headers: { "Content-Type": "application/json" },
-             
                 body: JSON.stringify({ code: fullCodeToCompile, input: exe.tests[i].input, language: lang })
             });
             const result = await response.json();
